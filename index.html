@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sideshore — Wind forecast & live stations">
 <meta property="og:description" content="A quiet wind desk: spots, models that argue in the open, live stations, and a go/no that respects gusts, shore angle and storms.">
-<meta property="og:image" content="https://jctec.github.io/sideshore-site/assets/og.png">
+<meta property="og:image" content="https://sideshore.org/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -105,6 +105,11 @@ a { color:inherit; }
 .legend { position:relative; justify-self:start; display:flex; align-items:center; gap:10px; background:var(--paper); padding:8px 10px; font-size:12px; }
 .legend .ramp { display:flex; }
 .legend .ramp i { width:22px; height:10px; display:block; }
+.legend .ramp i:nth-child(1) { background:var(--w0); } .legend .ramp i:nth-child(2) { background:var(--w1); }
+.legend .ramp i:nth-child(3) { background:var(--w2); } .legend .ramp i:nth-child(4) { background:var(--w3); }
+.legend .ramp i:nth-child(5) { background:var(--w4); } .legend .ramp i:nth-child(6) { background:var(--w5); }
+.legend .ramp i:nth-child(7) { background:var(--w6); } .legend .ramp i:nth-child(8) { background:var(--w7); }
+.legend .eyebrow { font-size:11px; }
 .legend .ticks { display:flex; font-size:11px; color:var(--muted); }
 .legend .ticks span { width:22px; }
 @media (min-width: 900px) {
@@ -118,6 +123,8 @@ a { color:inherit; }
 .strip { padding:48px 0; border-bottom:var(--rule) solid var(--ink); }
 .strip header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; align-items:baseline; margin-bottom:16px; }
 .strip h2 { margin:4px 0 0; font-size:22px; letter-spacing:-.01em; }
+.strip h2 .chip { font-size:12px; vertical-align:4px; margin-left:6px; }
+.strip header .muted { margin:0; font-size:15px; }
 .scroller { overflow-x:auto; padding-bottom:4px; }
 .hours { display:grid; grid-template-columns:repeat(16, minmax(44px, 1fr)); gap:2px; min-width:720px; }
 .hours div { text-align:center; }
@@ -215,9 +222,9 @@ footer p { margin:0; max-width:52em; }
         <img class="shot" src="assets/iphone-04-iphone-map.jpg" width="506" height="1100" alt="Map on iPhone: the wind field over the Columbia River Gorge with spot pins and the hour scrubber.">
       </div>
       <div class="legend" aria-hidden="true">
-        <span class="eyebrow" style="font-size:11px">Wind · kn</span>
+        <span class="eyebrow">Wind · kn</span>
         <div>
-          <div class="ramp"><i style="background:var(--w0)"></i><i style="background:var(--w1)"></i><i style="background:var(--w2)"></i><i style="background:var(--w3)"></i><i style="background:var(--w4)"></i><i style="background:var(--w5)"></i><i style="background:var(--w6)"></i><i style="background:var(--w7)"></i></div>
+          <div class="ramp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="ticks"><span>0</span><span>8</span><span>12</span><span>16</span><span>20</span><span>25</span><span>30</span><span>35+</span></div>
         </div>
       </div>
@@ -229,16 +236,16 @@ footer p { margin:0; max-width:52em; }
       <header>
         <div>
           <p class="eyebrow">All spots · Today 06–21</p>
-          <h2 id="strip-title">Event Site <span class="chip go" style="font-size:12px;vertical-align:4px;margin-left:6px">GO</span></h2>
+          <h2 id="strip-title">Event Site <span class="chip go">GO</span></h2>
         </div>
-        <p class="muted" style="margin:0;font-size:15px">Hood River, OR · Kite · beach faces N · Gorge demo, Tue 29 Sep</p>
+        <p class="muted">Hood River, OR · Kite · beach faces N · Gorge demo, Tue 29 Sep</p>
       </header>
-      <div class="scroller" role="region" aria-label="Event Site hourly wind, knots, 06:00 to 21:00" tabindex="0">
+      <section class="scroller" aria-label="Event Site hourly wind, knots, 06:00 to 21:00" tabindex="0">
         <div class="hours">
           <div class="h">06</div><div class="h">07</div><div class="h">08</div><div class="h">09</div><div class="h">10</div><div class="h">11</div><div class="h">12</div><div class="h">13</div><div class="h">14</div><div class="h">15</div><div class="h">16</div><div class="h">17</div><div class="h">18</div><div class="h">19</div><div class="h">20</div><div class="h">21</div>
           <div class="c b0">6</div><div class="c b0">7</div><div class="c b1">9</div><div class="c b1">11</div><div class="c b2">13</div><div class="c b2">15</div><div class="c b3">17</div><div class="c b3 win">19</div><div class="c b4 win">21</div><div class="c b4 win">22</div><div class="c b4 win">23</div><div class="c b4 win">22</div><div class="c b4 win">20</div><div class="c b3">17</div><div class="c b2">14</div><div class="c b1">11</div>
         </div>
-      </div>
+      </section>
       <div class="key"><span><span class="swatch-win"></span>Next good window <b>13:00–19:00</b></span><span>Station <b>21g27</b> · 0.4 mi · 2 min</span><span>Models <b>19g24</b> · spread 3 kn</span></div>
     </div>
   </section>

@@ -1,13 +1,53 @@
 # sideshore-site
 
-The public website for [Sideshore](https://jctec.github.io/sideshore-site/), a wind forecast and live-station app for iPhone, iPad and Mac.
+The public website for [Sideshore](https://sideshore.org/), a wind forecast and live-station app for iPhone, iPad and Mac.
 
 - `/`: landing page
 - `/privacy/`: privacy policy (App Store privacy URL)
 - `/support/`: support (App Store support URL)
 
-Plain static HTML, served by GitHub Pages from `main` at the repo root. There is no build step.
+Plain HTML with inline CSS and JavaScript. No framework. This repo is the source of truth for the site: edit the pages here, and pushing to `main` publishes them.
 
-This repo is the source of truth for the site: edit the pages here, and pushing to `main` publishes them.
+## Run locally
+
+```sh
+npm run serve
+# http://127.0.0.1:4173/
+```
+
+This builds `_site/` and serves it with `scripts/serve.mjs` (Node, no dependencies). Like Cloudflare, `/privacy` and `/privacy/index.html` redirect to `/privacy/`.
+
+## Tests
+
+```sh
+npm ci
+npx playwright install chromium webkit   # once
+npm test
+```
+
+`npm test` runs three steps in order:
+
+1. `npm run test:html`: [html-validate](https://html-validate.org/) (`html-validate:recommended`) on the three pages.
+2. `npm run test:static`: Node's test runner on `tests/static.test.mjs`, with acorn for parsing. It checks that the build holds only public files and ships `_headers`, that inline scripts parse, that every local link and image exists, that `og:image` is on `https://sideshore.org/`, and that every image has `alt`, `width` and `height`.
+3. `npm run test:e2e`: [Playwright](https://playwright.dev/) in Chromium and WebKit at widths of 390, 834 and 1440, in light and dark mode. Settings are in `playwright.config.mjs`.
+
+`.github/workflows/ci-cd.yml` runs the same steps on every push to `main`, on pull requests against `main`, and when started by hand. If a step fails, it uploads `playwright-report/` and `test-results/` as an artifact for 7 days.
+
+## Deploy
+
+CI doesn't deploy the site. Cloudflare's Git integration (Workers Builds) builds every push to `main` with `npm run build` and publishes `_site/` to https://sideshore.org/. Cloudflare deploys whether or not the GitHub tests pass, so check CI before pushing to `main`.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `index.html` | Landing page, including the wind-field animation and store-button script. |
+| `privacy/` | Privacy policy page and its PDF. |
+| `support/` | Support page. |
+| `assets/` | Icons, screenshots and the social image. |
+| `_headers` | Security headers on every response (no framing, HSTS, nosniff, no referrer). Shipped by the build. |
+| `scripts/build.mjs` | Copies only the public files into `_site/`. |
+| `scripts/serve.mjs` | Local static server for `_site/`, also used by the browser tests. |
+| `tests/` | `static.test.mjs` and `e2e/site.spec.mjs`. |
 
 © 2026 Juan Carlos Estévez Rodríguez (JCTec). Screenshots and icon are not licensed for reuse.
