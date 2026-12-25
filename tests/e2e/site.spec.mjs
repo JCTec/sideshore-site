@@ -19,7 +19,12 @@ const WIDTHS = [
 const PAGES = [
   { path: './', heading: 'Sideshore' },
   { path: './privacy/', heading: 'Sideshore Privacy Policy' },
-  { path: './support/', heading: 'Help with Sideshore' }
+  { path: './support/', heading: 'Help with Sideshore' },
+  { path: './spots/', heading: 'Where is it windy?' },
+  { path: './spots/hood-river/', heading: 'Hood River wind guide' },
+  { path: './spots/galveston/', heading: 'Galveston wind guide' },
+  { path: './spots/corpus-christi/', heading: 'Corpus Christi wind guide' },
+  { path: './spots/maui/', heading: 'Maui north shore wind guide' }
 ];
 
 /** Body background from the --paper / --bg tokens. */
@@ -138,6 +143,19 @@ test('footer and back links move between the pages', async ({ page }) => {
 
   await page.locator('a[href="../privacy/"]').click();
   await expect(page).toHaveURL(/\/privacy\/$/);
+});
+
+test('spot guides are linked from the landing page and from each other', async ({ page }) => {
+  await page.goto('./');
+  await page.locator('footer a[href="spots/"]').click();
+  await expect(page.locator('h1')).toHaveText('Where is it windy?');
+
+  await page.locator('main a[href="maui/"]').click();
+  await expect(page).toHaveURL(/\/spots\/maui\/$/);
+  await expect(page.locator('.months tbody tr')).toHaveCount(12);
+
+  await page.locator('main a[href="../galveston/"]').click();
+  await expect(page.locator('h1')).toHaveText('Galveston wind guide');
 });
 
 test('the privacy policy PDF is served', async ({ request }) => {

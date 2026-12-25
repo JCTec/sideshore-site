@@ -4,6 +4,7 @@ The public website for [Sideshore](https://sideshore.org/), a wind forecast and 
 
 - `/`: landing page
 - `/privacy/`: privacy policy (App Store privacy URL)
+- `/spots/`: wind spot guides (Hood River, Galveston, Corpus Christi, Maui)
 - `/support/`: support (App Store support URL)
 
 Plain HTML with inline CSS and JavaScript. No framework. This repo is the source of truth for the site: edit the pages here, and pushing to `main` publishes them.
@@ -51,6 +52,7 @@ The website also uses Google Analytics 4, only after the visitor chooses Allow. 
 | `privacy/` | Privacy policy page and its PDF. |
 | `support/` | Support page. |
 | `robots.txt`, `sitemap.xml` | For search engines. Add every new page to `sitemap.xml`. |
+| `spots/` | Spot guides, styled by `assets/spots.css`. The monthly figures are fixed numbers worked out from NOAA Tides & Currents hourly wind, 2021 to 2025: the share of days with at least three readings of 15 kn or more between 10:00 and 18:00 local standard time. Stations: Galveston 8771341, Corpus Christi 8776139, Maui 1615680. The pages contact no weather service. |
 | `assets/` | Icons, screenshots and the social image. |
 | `_headers` | Security headers on every response (no framing, HSTS, nosniff, no referrer). Shipped by the build. |
 | `scripts/build.mjs` | Copies only the public files into `_site/`. |

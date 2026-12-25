@@ -24,7 +24,11 @@ const out = join(root, '_site');
 const ORIGIN = 'https://sideshore.org/';
 
 /** Every HTML page the site ships, relative to _site/. */
-const PAGES = ['index.html', 'privacy/index.html', 'support/index.html'];
+const PAGES = [
+  'index.html', 'privacy/index.html', 'support/index.html',
+  'spots/index.html', 'spots/hood-river/index.html', 'spots/galveston/index.html',
+  'spots/corpus-christi/index.html', 'spots/maui/index.html'
+];
 const sources = {};
 
 before(() => {
@@ -33,7 +37,7 @@ before(() => {
 });
 
 test('The build contains only the public files', () => {
-  assert.deepEqual(readdirSync(out).sort(), ['_headers', 'assets', 'index.html', 'privacy', 'robots.txt', 'sitemap.xml', 'support']);
+  assert.deepEqual(readdirSync(out).sort(), ['_headers', 'assets', 'index.html', 'privacy', 'robots.txt', 'sitemap.xml', 'spots', 'support']);
   for (const leftover of ['CNAME', '.nojekyll', 'README.md', 'package.json', 'node_modules', 'tests', '.github']) {
     assert.ok(!existsSync(join(out, leftover)), `${leftover} must not be published`);
   }

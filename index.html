@@ -195,6 +195,7 @@ a { color:inherit; }
 .segments li { border:1px solid var(--ink); margin:0 -1px -1px 0; padding:8px 14px; font-weight:600; font-size:16px; }
 .segments li:first-child { background:var(--ink); color:var(--on-ink); }
 .duo p { margin:0; font-size:18px; color:var(--muted); }
+.duo p + p { margin-top:12px; }
 
 /* Final CTA with a band of the same field. */
 .final { position:relative; overflow:hidden; border-bottom:var(--rule) solid var(--ink); }
@@ -340,6 +341,7 @@ footer p { margin:0; max-width:52em; }
           <li>Kite</li><li>Wing/Foil</li><li>Windsurf</li><li>Surf</li><li>Sail</li><li>Para</li>
         </ul>
         <p>Or choose “Just show me the wind”: wind, gusts and storm warnings, with no verdicts.</p>
+        <p>Planning a trip? See the <a href="spots/">windiest months at popular spots</a>.</p>
       </div>
       <div>
         <p class="eyebrow">Private by design</p>
@@ -367,6 +369,7 @@ footer p { margin:0; max-width:52em; }
 <footer>
   <div class="wrap">
     <nav aria-label="Footer">
+      <a href="spots/">Wind spots</a>
       <a href="privacy/">Privacy</a>
       <a href="support/">Support</a>
       <button class="link-button" type="button" data-analytics-choices>Analytics choices</button>
