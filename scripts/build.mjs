@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "_site");
 
-export const PUBLIC = ["index.html", "_headers", "assets", "privacy", "support"];
+export const PUBLIC = ["index.html", "_headers", "assets", "privacy", "support", "robots.txt", "sitemap.xml"];
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
