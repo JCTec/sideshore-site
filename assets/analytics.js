@@ -4,7 +4,7 @@
 // Nothing is requested from Google and no cookie is set until the visitor chooses Allow.
 // The choice is kept in localStorage and can be changed with any [data-analytics-choices] button.
 (() => {
-  const MEASUREMENT_ID = "G-XXXXXXXXXX";
+  const MEASUREMENT_ID = "G-SPVD5K3952";
   const KEY = "analytics-choice"; // "granted" or "denied"
 
   const readChoice = () => {
