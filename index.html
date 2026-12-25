@@ -34,6 +34,7 @@
   "author": { "@type": "Person", "name": "Juan Carlos Estévez Rodríguez" }
 }
 </script>
+<link rel="stylesheet" href="assets/analytics.css">
 <style>
 /* Wind Desk tokens: values copied from Sideshore's asset catalog (dsPaper, dsInk, dsMuted, dsWindSideshore0…7). */
 :root {
@@ -343,7 +344,7 @@ footer p { margin:0; max-width:52em; }
       <div>
         <p class="eyebrow">Private by design</p>
         <h2>No account, no ads, no tracking, no server.</h2>
-        <p>Your spots, profiles, alerts and notes stay on your device. Weather requests carry a spot's coordinates, never your location.</p>
+        <p>In the app, your spots, profiles, alerts and notes stay on your device. Weather requests carry a spot's coordinates, never your location.</p>
       </div>
     </div>
   </section>
@@ -368,6 +369,7 @@ footer p { margin:0; max-width:52em; }
     <nav aria-label="Footer">
       <a href="privacy/">Privacy</a>
       <a href="support/">Support</a>
+      <button class="link-button" type="button" data-analytics-choices>Analytics choices</button>
       <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com (CC BY 4.0)</a>
     </nav>
     <p>Not for navigation. Forecasts and stations can be wrong and conditions change fast. You decide whether it's safe to ride.</p>
@@ -563,5 +565,6 @@ document.addEventListener("visibilitychange", () => fields.forEach((f) => f.kick
 reduceMotion.addEventListener("change", () => fields.forEach((f) => (reduceMotion.matches ? f.still() : f.kick())));
 darkScheme.addEventListener("change", () => fields.forEach((f) => { f.readRamp(); if (reduceMotion.matches) f.still(); }));
 </script>
+<script src="assets/analytics.js"></script>
 </body>
 </html>
