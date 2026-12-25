@@ -39,7 +39,9 @@ CI doesn't deploy the site. Cloudflare's Git integration (Workers Builds) builds
 
 ## Analytics
 
-The website uses Google Analytics 4, only after the visitor chooses Allow. `assets/analytics.js` holds the measurement ID, the choice banner and the `app_store_click` event; the privacy policy's "This website" section describes it, so change both together. The app has no analytics.
+Cloudflare adds its own cookieless Web Analytics script to the pages at the edge; it isn't in this repo.
+
+The website also uses Google Analytics 4, only after the visitor chooses Allow. `assets/analytics.js` holds the measurement ID, the choice banner and the `app_store_click` event; the privacy policy's "This website" section describes it, so change both together. The app has no analytics.
 
 ## Layout
 
