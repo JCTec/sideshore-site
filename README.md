@@ -37,10 +37,6 @@ npm test
 
 CI doesn't deploy the site. Cloudflare's Git integration (Workers Builds) builds every push to `main` with `npm run build` and publishes `_site/` to https://sideshore.org/. Cloudflare deploys whether or not the GitHub tests pass, so check CI before pushing to `main`.
 
-## Analytics
-
-The website uses Google Analytics 4, only after the visitor chooses Allow. `assets/analytics.js` holds the measurement ID, the choice banner and the `app_store_click` event; the privacy policy's "This website" section describes it, so change both together. The app has no analytics.
-
 ## Layout
 
 | Path | What |

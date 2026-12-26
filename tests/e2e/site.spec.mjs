@@ -5,7 +5,6 @@
  *    requests, no sideways scrolling, the right background, and every image decoded.
  *  - The landing page's wind fields get a size, also with reduced motion.
  *  - Store buttons: one in the top bar, ordered by platform, all pointing at the App Store.
- *  - Google Analytics loads only after the visitor allows it, and stops when they change their mind.
  *  - Footer and back links move between the pages; the privacy PDF is served.
  */
 import { test, expect } from '@playwright/test';
@@ -153,59 +152,4 @@ test('/privacy and /privacy/index.html redirect to /privacy/', async ({ request 
     expect(response.status(), path).toBe(307);
     expect(response.headers().location, path).toBe('/privacy/');
   }
-});
-
-test.describe('analytics choice', () => {
-  /** Answers Google's tag with an empty script, so tests never send real visits. */
-  const stubGoogle = async (page) => {
-    const requests = [];
-    await page.route(/googletagmanager\.com|google-analytics\.com/, (route) => {
-      requests.push(route.request().url());
-      return route.fulfill({ contentType: 'text/javascript', body: '' });
-    });
-    return requests;
-  };
-  const banner = (page) => page.getByRole('region', { name: 'Website analytics' });
-  const events = (page) => page.evaluate(() => (window.dataLayer || []).map((entry) => Array.from(entry)));
-
-  test('nothing loads before a choice, or after No thanks', async ({ page }) => {
-    const requests = await stubGoogle(page);
-    await page.goto('./');
-    await expect(banner(page)).toBeVisible();
-    await banner(page).getByRole('button', { name: 'No thanks' }).click();
-    await expect(banner(page)).toHaveCount(0);
-
-    await page.goto('./support/');
-    await page.waitForLoadState('networkidle');
-    await expect(banner(page)).toHaveCount(0);
-    expect(requests).toEqual([]);
-    expect(await page.context().cookies()).toEqual([]);
-  });
-
-  test('Allow loads the tag, is remembered, and counts App Store clicks', async ({ page }) => {
-    const requests = await stubGoogle(page);
-    await page.goto('./');
-    await banner(page).getByRole('button', { name: 'Allow' }).click();
-    await expect.poll(() => requests.length).toBe(1);
-
-    await page.reload();
-    await expect.poll(() => requests.length).toBe(2);
-    await expect(banner(page)).toHaveCount(0);
-
-    await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault()));
-    await page.locator('.hero [data-store="ios"]').click();
-    expect(await events(page)).toContainEqual(['event', 'app_store_click', { store: 'ios', placement: 'hero' }]);
-  });
-
-  test('changing to No thanks deletes the cookies and disables the tag', async ({ page }) => {
-    await stubGoogle(page);
-    await page.goto('./privacy/');
-    await banner(page).getByRole('button', { name: 'Allow' }).click();
-    await page.evaluate(() => { document.cookie = '_ga=GA1.1.1; path=/'; document.cookie = '_ga_TEST=1; path=/'; });
-
-    await page.locator('#website ~ ul [data-analytics-choices]').click();
-    await banner(page).getByRole('button', { name: 'No thanks' }).click();
-    expect(await page.context().cookies()).toEqual([]);
-    expect(await page.evaluate(() => Object.keys(window).filter((key) => key.startsWith('ga-disable-') && window[key]).length)).toBe(1);
-  });
 });
