@@ -22,8 +22,7 @@ const TYPES = {
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.pdf': 'application/pdf',
-  '.txt': 'text/plain; charset=utf-8',
-  '.xml': 'application/xml; charset=utf-8'
+  '.txt': 'text/plain; charset=utf-8'
 };
 
 const statOrNull = (path) => { try { return statSync(path); } catch { return null; } };

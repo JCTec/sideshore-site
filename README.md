@@ -44,7 +44,6 @@ CI doesn't deploy the site. Cloudflare's Git integration (Workers Builds) builds
 | `index.html` | Landing page, including the wind-field animation and store-button script. |
 | `privacy/` | Privacy policy page and its PDF. |
 | `support/` | Support page. |
-| `robots.txt`, `sitemap.xml` | For search engines. Add every new page to `sitemap.xml`. |
 | `assets/` | Icons, screenshots and the social image. |
 | `_headers` | Security headers on every response (no framing, HSTS, nosniff, no referrer). Shipped by the build. |
 | `scripts/build.mjs` | Copies only the public files into `_site/`. |

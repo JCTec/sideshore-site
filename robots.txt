@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://sideshore.org/sitemap.xml

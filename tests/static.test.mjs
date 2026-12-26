@@ -8,8 +8,6 @@
  *  - Every local file the pages reference exists in the build.
  *  - og:image is absolute on https://sideshore.org/ and exists.
  *  - Every <img> has alt, width and height.
- *  - Every page has a canonical URL on https://sideshore.org/ and is listed in sitemap.xml.
- *  - Structured data parses and robots.txt points to the sitemap.
  */
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
@@ -33,7 +31,7 @@ before(() => {
 });
 
 test('The build contains only the public files', () => {
-  assert.deepEqual(readdirSync(out).sort(), ['_headers', 'assets', 'index.html', 'privacy', 'robots.txt', 'sitemap.xml', 'support']);
+  assert.deepEqual(readdirSync(out).sort(), ['_headers', 'assets', 'index.html', 'privacy', 'support']);
   for (const leftover of ['CNAME', '.nojekyll', 'README.md', 'package.json', 'node_modules', 'tests', '.github']) {
     assert.ok(!existsSync(join(out, leftover)), `${leftover} must not be published`);
   }
@@ -65,27 +63,7 @@ test('Inline scripts parse as ES2020 scripts', () => {
   }
 });
 
-const canonicalOf = (page) => ORIGIN + page.replace(/index\.html$/, '');
-
-test('sitemap.xml lists exactly the public pages, and robots.txt points to it', () => {
-  const sitemap = readFileSync(join(out, 'sitemap.xml'), 'utf8');
-  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.deepEqual(urls.sort(), PAGES.map(canonicalOf).sort());
-  assert.ok(readFileSync(join(out, 'robots.txt'), 'utf8').includes(`Sitemap: ${ORIGIN}sitemap.xml`));
-});
-
-test('Structured data on the landing page parses', () => {
-  const blocks = [...sources['index.html'].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
-  assert.equal(blocks.length, 1);
-  assert.equal(JSON.parse(blocks[0][1])['@type'], 'SoftwareApplication');
-});
-
 for (const page of PAGES) {
-  test(`${page}: has one canonical URL`, () => {
-    const links = [...sources[page].matchAll(/<link rel="canonical" href="([^"]+)">/g)].map((match) => match[1]);
-    assert.deepEqual(links, [canonicalOf(page)]);
-  });
-
   test(`${page}: no links to the old GitHub Pages address`, () => {
     assert.ok(!/github\.io|\/sideshore-site\//.test(sources[page]));
   });
